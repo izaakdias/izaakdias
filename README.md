@@ -22,14 +22,25 @@ I build and train models for mobility use cases, combining traditional machine l
 
 **Dodomeki Core** is my own MLaaS product on AWS, focused on model training, evaluation, versioning, and deployment.
 
-## Selected projects
+## Featured project
 
-- [Mobility demand forecasting](https://github.com/izaakdias/mobility-demand-forecasting-lab)
-- [Versioned ML inference service](https://github.com/izaakdias/ml-inference-service)
-- [Forecast monitoring](https://github.com/izaakdias/forecast-monitoring-lab)
-- [Real-time feature store](https://github.com/izaakdias/python-realtime-feature-store)
-- [H3 supply-demand API](https://github.com/izaakdias/h3-supply-demand-api)
+### [mobility-ml-platform](https://github.com/izaakdias/mobility-ml-platform)
+
+End-to-end ML platform for urban mobility, trained on **14M real NYC taxi trips**: data validation, next-hour demand forecasting, Transformer-based ETA, real-time serving, drift monitoring and alerting, reproducible with one command.
+
+| | Result (held-out month, Dec 2024) |
+|---|---|
+| Demand per zone, next hour | WAPE **18.2%** vs 34.8% seasonal baseline · calibrated 80% band (80.4% coverage) |
+| ETA | MAE **4.56 min** vs 5.11 historical baseline · LightGBM vs DeepETA-style Transformer, with ablation |
+| Monitoring | Replayed live traffic; an injected demand surge is caught by PSI drift and live-MAE alerts |
+
+LightGBM · PyTorch · MLflow registry with promotion gate · FastAPI · Redis online feature store · H3 · Prometheus · Grafana · Docker · GitHub Actions
+
+## Other projects
+
+- [C++ ML portfolio](https://github.com/izaakdias/cpp-ml-portfolio): ten C++20 projects with ONNX Runtime serving, LibTorch training and Android JNI
+- [ML design patterns](https://github.com/izaakdias/ml-design-patterns-projects): eight end-to-end projects applying ML design patterns across the model lifecycle
 
 ## Tools
 
-Python · scikit-learn · PyTorch · XGBoost · TensorFlow · Keras · LangChain · LangGraph · AWS · FastAPI
+Python · scikit-learn · PyTorch · LightGBM · XGBoost · TensorFlow · Keras · LangChain · LangGraph · MLflow · FastAPI · Redis · Docker · AWS
