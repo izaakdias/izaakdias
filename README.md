@@ -22,7 +22,7 @@ I build and train models for mobility use cases, combining traditional machine l
 
 **Dodomeki Core** is my own MLaaS product on AWS, focused on model training, evaluation, versioning, and deployment.
 
-## Featured project
+## Featured projects
 
 ### [mobility-ml-platform](https://github.com/izaakdias/mobility-ml-platform)
 
@@ -35,6 +35,19 @@ End-to-end ML platform for urban mobility, trained on **14M real NYC taxi trips*
 | Monitoring | Replayed live traffic; an injected demand surge is caught by PSI drift and live-MAE alerts |
 
 LightGBM · PyTorch · MLflow registry with promotion gate · FastAPI · Redis online feature store · H3 · Prometheus · Grafana · Docker · GitHub Actions
+
+### [tlc-rules-rag](https://github.com/izaakdias/tlc-rules-rag)
+
+Fully local RAG assistant over the **NYC TLC rule book** (586 rules, 250k words): answers with citations to the exact rule, or abstains. Qwen2.5-3B on a laptop via llama.cpp, no API key. Evaluated on 86 hand-built questions without an LLM judge.
+
+| | Result |
+|---|---|
+| Answers | Facts stated **9% → 59%** (closed-book vs. reranked RAG) · NLI faithfulness 79% |
+| Retrieval | MRR@10 **0.52 → 0.70** (BM25 vs. dense + cross-encoder rerank) |
+| Abstention | **100%** on out-of-scope questions with a cross-validated evidence gate |
+| Metric checks | Gold facts machine-verified against the rules · faithfulness validated by corrupting answers |
+
+llama.cpp · LangGraph · sentence-transformers · DeBERTa NLI · FastAPI · GitHub Actions
 
 ## Other projects
 
