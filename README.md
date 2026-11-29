@@ -36,6 +36,19 @@ End-to-end ML platform for urban mobility, trained on **14M real NYC taxi trips*
 
 LightGBM · PyTorch · MLflow registry with promotion gate · FastAPI · Redis online feature store · H3 · Prometheus · Grafana · Docker · GitHub Actions
 
+### [pix-fraud-detection](https://github.com/izaakdias/pix-fraud-detection)
+
+Real-time fraud detection for **Pix**, Brazil's instant payments (no chargeback). An agent-based simulator of scam rings and mule accounts, features from one bank's point of view (other banks seen only through DICT), training on late and incomplete MED reports, an approve / step-up / block policy priced in R$, and drift monitoring. The method is also checked on real card-fraud labels.
+
+| | Result (3 seeds, test after a mid-period tactic change) |
+|---|---|
+| Detection | PR-AUC **0.86** vs 0.07 for first-generation rules · 80% recall at a 0.5% alert budget |
+| Money | **74%** of fraud loss prevented, with 4.6 step-ups and 0.15 blocks per 1k good customers |
+| Labels and drift | Late labels cost 7 PR-AUC points · the alert rate, not score PSI, caught a recall collapse to 36% |
+| Real data (ULB) | PR-AUC **0.80** with amount-weighted training · scoring p99 **1.0 ms**, HTTP p99 5.7 ms |
+
+LightGBM · FastAPI · pandas · point-in-time feature state shared by training and serving · GitHub Actions
+
 ### [tlc-rules-rag](https://github.com/izaakdias/tlc-rules-rag)
 
 Fully local RAG assistant over the **NYC TLC rule book** (586 rules, 250k words): answers with citations to the exact rule, or abstains. Qwen2.5-3B on a laptop via llama.cpp, no API key. Evaluated on 86 hand-built questions without an LLM judge.
