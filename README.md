@@ -1,72 +1,42 @@
-# Hi, I'm Izaak
+<h1>Izaak Dias</h1>
 
-### Machine Learning Engineer | Applied ML · MLOps · LLM Systems
+<p><b>Machine Learning Engineer · I build ML and LLM systems that survive production.</b><br>
+Lead engineer at Leaf.app, a real-time mobility platform doing ~20k rides a day. Rio de Janeiro → relocating to London.</p>
 
-I started my career in tax and finance, then moved into software. In 2019, I worked with IBM at Globo on automating fiscal invoice records and processing. From 2019 to 2021, I built software and mobile apps independently.
+<p>
+<a href="https://izaakdias.github.io"><img src="https://img.shields.io/badge/Portfolio-izaakdias.github.io-5ef0c0?style=flat-square&labelColor=0a0c0f"></a>
+<a href="https://linkedin.com/in/izaakdias"><img src="https://img.shields.io/badge/LinkedIn-izaakdias-7aa8ff?style=flat-square&labelColor=0a0c0f"></a>
+<a href="mailto:izaakdias@icloud.com"><img src="https://img.shields.io/badge/Email-izaakdias@icloud.com-e8edf2?style=flat-square&labelColor=0a0c0f"></a>
+<a href="https://dodomeki.pro"><img src="https://img.shields.io/badge/Product-dodomeki.pro-ffcf6e?style=flat-square&labelColor=0a0c0f"></a>
+</p>
 
-## My work at Leaf.app
+## In production at Leaf.app
 
-**Backend Engineering · 2021–2023**  
-I migrated Leaf's infrastructure from a white-label product to a self-hosted platform, reducing costs per ride and giving the team more control over the product.
+All figures measured in production, comparing the 90 days before each launch with the 90 days after.
 
-**Applied Machine Learning & AI · 2023–present**  
-I build and train models for mobility use cases, combining traditional machine learning, deep learning, and LLM-based workflows:
+| System | What I built | Result |
+|---|---|---|
+| **LLM support agent** | LangGraph RAG over versioned playbooks, classifier in front, guardrails, human approval, audit/replay | **~75%** of tickets (~9k/month) resolved with no human · ≤30 s first response |
+| **DeepETA** | Self-attention Transformer replacing a graph-based ETA | **≥5%** lower pickup-ETA MAE, no p95 regression |
+| **Demand & pricing** | H3 demand forecasting driving dynamic pricing | **≥15%** lower WAPE · +3 pp fulfilment · −5% cancellations |
+| **Fraud** | Fake-GPS detection with human review before action | **~90%** precision on high-confidence alerts |
+| **Platform** | Migration off a white-label vendor; caching and query work | **−30%** infra spend · −45% API latency · +60% deploy efficiency |
 
-- Demand forecasting and dynamic pricing
-- Batch matching
-- DeepETA: Transformer-based ETA prediction with self-attention
-- GPS-spoofing fraud detection
-- NLP-based support ticket classification and RAG workflows with LangChain and LangGraph
+## Open source, with honest results
 
-## A product I built
+| Project | What it shows | Headline |
+|---|---|---|
+| [**mobility-ml-platform**](https://github.com/izaakdias/mobility-ml-platform) | End-to-end ML platform on 14M NYC taxi trips: forecasting, Transformer ETA, MLflow promotion gate, drift monitoring | WAPE **18.2%** vs 34.8% baseline · the Transformer lost, and the README says why |
+| [**pix-fraud-detection**](https://github.com/izaakdias/pix-fraud-detection) | Real-time Pix fraud: ring simulator, point-in-time features, late labels, decisions priced in R$ | PR-AUC **0.86** vs 0.07 rules · **74%** of loss prevented · 1 ms p99 |
+| [**tlc-rules-rag**](https://github.com/izaakdias/tlc-rules-rag) | Fully local RAG that cites the exact rule or abstains, evaluated with no LLM judge | Facts stated **9% → 59%** · MRR@10 0.52 → 0.70 · 100% abstention out of scope |
+| [**nanodesk**](https://github.com/izaakdias/nanodesk) | Agent built to be safe near a live system: policy in code, approvals, idempotent tools, eval gate in CI, MCP | In progress · LangGraph · LiteLLM · MCP · OpenTelemetry |
+| [**woovi-mcp-server**](https://github.com/izaakdias/woovi-mcp-server) | MCP server giving assistants typed, safe access to a Pix payments API | 15 tools · resources · prompts · demo mode |
+| [**guarded-support-orchestrator**](https://github.com/izaakdias/guarded-support-orchestrator) | Reference implementation of guardrails for support agents: hybrid retrieval, injection detection, fail-closed policy gate | Abstains when evidence is weak |
+| [**dodomeki-core**](https://github.com/izaakdias/dodomeki-core) | ML infrastructure for SaaS: control plane, promotion gates, SageMaker-compatible inference, SDKs | 93 tests |
 
-**Dodomeki Core** is my own MLaaS product on AWS, focused on model training, evaluation, versioning, and deployment.
+## Stack
 
-## Featured projects
-
-### [mobility-ml-platform](https://github.com/izaakdias/mobility-ml-platform)
-
-End-to-end ML platform for urban mobility, trained on **14M real NYC taxi trips**: data validation, next-hour demand forecasting, Transformer-based ETA, real-time serving, drift monitoring and alerting, reproducible with one command.
-
-| | Result (held-out month, Dec 2024) |
-|---|---|
-| Demand per zone, next hour | WAPE **18.2%** vs 34.8% seasonal baseline · calibrated 80% band (80.4% coverage) |
-| ETA | MAE **4.56 min** vs 5.11 historical baseline · LightGBM vs DeepETA-style Transformer, with ablation |
-| Monitoring | Replayed live traffic; an injected demand surge is caught by PSI drift and live-MAE alerts |
-
-LightGBM · PyTorch · MLflow registry with promotion gate · FastAPI · Redis online feature store · H3 · Prometheus · Grafana · Docker · GitHub Actions
-
-### [pix-fraud-detection](https://github.com/izaakdias/pix-fraud-detection)
-
-Real-time fraud detection for **Pix**, Brazil's instant payments (no chargeback). An agent-based simulator of scam rings and mule accounts, features from one bank's point of view (other banks seen only through DICT), training on late and incomplete MED reports, an approve / step-up / block policy priced in R$, and drift monitoring. The method is also checked on real card-fraud labels.
-
-| | Result (3 seeds, test after a mid-period tactic change) |
-|---|---|
-| Detection | PR-AUC **0.86** vs 0.07 for first-generation rules · 80% recall at a 0.5% alert budget |
-| Money | **74%** of fraud loss prevented, with 4.6 step-ups and 0.15 blocks per 1k good customers |
-| Labels and drift | Late labels cost 7 PR-AUC points · the alert rate, not score PSI, caught a recall collapse to 36% |
-| Real data (ULB) | PR-AUC **0.80** with amount-weighted training · scoring p99 **1.0 ms**, HTTP p99 5.7 ms |
-
-LightGBM · FastAPI · pandas · point-in-time feature state shared by training and serving · GitHub Actions
-
-### [tlc-rules-rag](https://github.com/izaakdias/tlc-rules-rag)
-
-Fully local RAG assistant over the **NYC TLC rule book** (586 rules, 250k words): answers with citations to the exact rule, or abstains. Qwen2.5-3B on a laptop via llama.cpp, no API key. Evaluated on 86 hand-built questions without an LLM judge.
-
-| | Result |
-|---|---|
-| Answers | Facts stated **9% → 59%** (closed-book vs. reranked RAG) · NLI faithfulness 79% |
-| Retrieval | MRR@10 **0.52 → 0.70** (BM25 vs. dense + cross-encoder rerank) |
-| Abstention | **100%** on out-of-scope questions with a cross-validated evidence gate |
-| Metric checks | Gold facts machine-verified against the rules · faithfulness validated by corrupting answers |
-
-llama.cpp · LangGraph · sentence-transformers · DeBERTa NLI · FastAPI · GitHub Actions
-
-## Other projects
-
-- [C++ ML portfolio](https://github.com/izaakdias/cpp-ml-portfolio): ten C++20 projects with ONNX Runtime serving, LibTorch training and Android JNI
-- [ML design patterns](https://github.com/izaakdias/ml-design-patterns-projects): eight end-to-end projects applying ML design patterns across the model lifecycle
-
-## Tools
-
-Python · scikit-learn · PyTorch · LightGBM · XGBoost · TensorFlow · Keras · LangChain · LangGraph · MLflow · FastAPI · Redis · Docker · AWS
+**LLM & agents** · RAG, hybrid search, reranking, LangChain, LangGraph, MCP, LiteLLM, guardrails, LLM evaluation, Claude & OpenAI APIs, Bedrock<br>
+**ML** · PyTorch, LightGBM, XGBoost, scikit-learn, Transformers, LoRA, forecasting, fraud, H3<br>
+**MLOps** · MLflow, Docker, Kubernetes, Terraform, GitHub Actions, SageMaker, Prometheus, Grafana, OpenTelemetry, Langfuse<br>
+**Engineering** · Python, SQL, FastAPI, TypeScript, Node.js, React, PostgreSQL, Redis, AWS, C++20
