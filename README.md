@@ -31,7 +31,7 @@ All figures measured in production, comparing the 90 days before each launch wit
 | [**tlc-rules-rag**](https://github.com/izaakdias/tlc-rules-rag) | Fully local RAG that cites the exact rule or abstains, evaluated with no LLM judge | Facts stated **9% → 59%** · MRR@10 0.52 → 0.70 · 100% abstention out of scope |
 | [**nanodesk**](https://github.com/izaakdias/nanodesk) | Agent built to be safe near a live system: policy in code, approvals, idempotent tools, eval gate in CI, MCP | In progress · LangGraph · LiteLLM · MCP · OpenTelemetry |
 | [**woovi-mcp-server**](https://github.com/izaakdias/woovi-mcp-server) | MCP server giving assistants typed, safe access to a Pix payments API | 15 tools · resources · prompts · demo mode |
-| [**guarded-support-orchestrator**](https://github.com/izaakdias/guarded-support-orchestrator) | Reference implementation of guardrails for support agents: hybrid retrieval, injection detection, fail-closed policy gate | Abstains when evidence is weak |
+| [**guarded-support-orchestrator**](https://github.com/izaakdias/guarded-support-orchestrator) | Guardrails for support agents, tested on held-out tickets: found and fixed a fail-open bug in its own policy gate | Critical cases held for review **36% → 73%** · 0 replies without approval |
 | [**dodomeki-core**](https://github.com/izaakdias/dodomeki-core) | ML infrastructure for SaaS: control plane, promotion gates, SageMaker-compatible inference, SDKs | 93 tests |
 
 ## Stack
