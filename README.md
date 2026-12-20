@@ -28,6 +28,7 @@ All figures measured in production, comparing the 90 days before each launch wit
 |---|---|---|
 | [**mobility-ml-platform**](https://github.com/izaakdias/mobility-ml-platform) | End-to-end ML platform on 14M NYC taxi trips: forecasting, Transformer ETA, MLflow promotion gate, drift monitoring | WAPE **18.2%** vs 34.8% baseline · the Transformer lost, and the README says why |
 | [**pix-fraud-detection**](https://github.com/izaakdias/pix-fraud-detection) | Real-time Pix fraud: ring simulator, point-in-time features, late labels, decisions priced in R$ | PR-AUC **0.86** vs 0.07 rules · **74%** of loss prevented · 1 ms p99 |
+| [**llm-gateway-k8s**](https://github.com/izaakdias/llm-gateway-k8s) | Self-hosted LLM gateway as a Helm chart: personal data stays on the local model, fallback when the provider fails, cost and Langfuse traces; tested on kind in CI | **0** requests with personal data sent to the hosted model in a 260-request load test · fallback **4.7 → 0.03 s** |
 | [**tlc-rules-rag**](https://github.com/izaakdias/tlc-rules-rag) | Fully local RAG that cites the exact rule or abstains, evaluated with no LLM judge | Facts stated **9% → 59%** · MRR@10 0.52 → 0.70 · 100% abstention out of scope |
 | [**nanodesk**](https://github.com/izaakdias/nanodesk) | Agent built to be safe near a live system: policy in code, approvals, idempotent tools, eval gate in CI, MCP | In progress · LangGraph · LiteLLM · MCP · OpenTelemetry |
 | [**woovi-mcp-server**](https://github.com/izaakdias/woovi-mcp-server) | MCP server giving assistants typed, safe access to a Pix payments API | 15 tools · resources · prompts · demo mode |
@@ -38,5 +39,5 @@ All figures measured in production, comparing the 90 days before each launch wit
 
 **LLM & agents** · RAG, hybrid search, reranking, LangChain, LangGraph, MCP, LiteLLM, guardrails, LLM evaluation, Claude & OpenAI APIs, Bedrock<br>
 **ML** · PyTorch, LightGBM, XGBoost, scikit-learn, Transformers, LoRA, forecasting, fraud, H3<br>
-**MLOps** · MLflow, Docker, Kubernetes, Terraform, GitHub Actions, SageMaker, Prometheus, Grafana, OpenTelemetry, Langfuse<br>
+**MLOps** · MLflow, Docker, Kubernetes, Helm, llama.cpp, Terraform, GitHub Actions, SageMaker, Prometheus, Grafana, OpenTelemetry, Langfuse<br>
 **Engineering** · Python, SQL, FastAPI, TypeScript, Node.js, React, PostgreSQL, Redis, AWS, C++20
